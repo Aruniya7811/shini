@@ -1,0 +1,132 @@
+.identity {
+    padding: 80px 0 60px;
+}
+
+.identity-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.9fr;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Left visual */
+.visual-card {
+    position: relative;
+    height: 320px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--navy-800), var(--blue-600));
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 34px 34px;
+}
+
+.visual-globe {
+    position: relative;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.visual-pin {
+    position: absolute;
+    top: 28%;
+    left: 54%;
+    color: var(--accent);
+    filter: drop-shadow(0 0 12px rgba(143, 214, 46, 0.9));
+}
+
+/* Middle text */
+.identity-text h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    margin-bottom: 14px;
+}
+
+.identity-text>p {
+    color: var(--text-light);
+    margin-bottom: 18px;
+}
+
+.founder {
+    display: flex;
+    flex-direction: column;
+    border-left: 4px solid var(--blue-600);
+    padding-left: 14px;
+    margin-bottom: 14px;
+}
+
+.founder strong {
+    font-size: 1.05rem;
+    color: var(--navy-800);
+}
+
+.founder span {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.identity-text .udyam {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--sky-100);
+    color: var(--navy-800);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 8px 14px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+}
+
+/* Right vision / mission */
+.identity-points {
+    border-left: 1px solid rgba(10, 42, 110, 0.2);
+    padding-left: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.point {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.point svg {
+    color: var(--blue-600);
+    flex-shrink: 0;
+}
+
+.point h3 {
+    font-size: 1.1rem;
+    color: var(--navy-900);
+}
+
+.point p {
+    font-size: 0.92rem;
+    color: var(--text-light);
+}
+
+@media (max-width: 1000px) {
+    .identity-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .identity-points {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid rgba(10, 42, 110, 0.2);
+        padding-top: 28px;
+    }
+}

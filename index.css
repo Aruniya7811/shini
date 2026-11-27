@@ -1,0 +1,288 @@
+:root {
+  /* Brand colours (visiting card maari blue) */
+  --navy-900: #071a4a;
+  --navy-800: #0a2a6e;
+  --blue-700: #1250b0;
+  --blue-600: #1f6fe0;
+  --sky-300: #7fc4ff;
+  --sky-100: #e2f0ff;
+  --sky-50: #f2f8ff;
+  --accent: #8fd62e;
+  /* chinna lime green accent (card la irukku) */
+  --text: #14213d;
+  --text-light: #56627a;
+  --white: #ffffff;
+  --radius: 14px;
+
+  /* Layered soft shadows */
+  --shadow-soft:
+    0 1px 2px rgba(10, 42, 110, 0.06),
+    0 4px 8px rgba(10, 42, 110, 0.06),
+    0 12px 24px rgba(10, 42, 110, 0.08),
+    0 24px 48px rgba(10, 42, 110, 0.08);
+  --shadow-glow:
+    0 0 0 1px rgba(31, 111, 224, 0.25),
+    0 10px 20px rgba(31, 111, 224, 0.18),
+    0 24px 48px rgba(31, 111, 224, 0.26);
+  --shadow: var(--shadow-soft);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Shared buttons ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Shine sweep */
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg,
+      transparent,
+      rgba(255, 255, 255, 0.5),
+      transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  left: 130%;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--navy-900);
+  border: 2px solid var(--accent);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-outline {
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: var(--white);
+}
+
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--navy-800);
+}
+
+.btn-dark {
+  background: var(--navy-800);
+  color: var(--white);
+  border: 2px solid var(--navy-800);
+}
+
+.btn-dark:hover {
+  background: transparent;
+  color: var(--navy-800);
+}
+
+/* ---------- Shared section label ---------- */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--blue-600);
+  margin-bottom: 8px;
+}
+
+.section-label span {
+  width: 22px;
+  height: 2px;
+  background: var(--blue-600);
+}
+
+.section-label.center {
+  justify-content: center;
+}
+
+/* ---------- Gradient section headings ---------- */
+.identity-text h2,
+.services-head h2,
+.process-head h2,
+.contact-info h2,
+.location-info h2 {
+  display: inline-block;
+  background-image: linear-gradient(90deg, var(--navy-900), var(--blue-600));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal.fill>* {
+  height: 100%;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wiggle {
+
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+
+  20% {
+    transform: rotate(-12deg) scale(1.12);
+  }
+
+  40% {
+    transform: rotate(10deg) scale(1.12);
+  }
+
+  60% {
+    transform: rotate(-6deg) scale(1.05);
+  }
+
+  80% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  15% {
+    transform: translateX(-9px);
+  }
+
+  30% {
+    transform: translateX(9px);
+  }
+
+  45% {
+    transform: translateX(-6px);
+  }
+
+  60% {
+    transform: translateX(6px);
+  }
+
+  75% {
+    transform: translateX(-3px);
+  }
+
+  90% {
+    transform: translateX(3px);
+  }
+}
+
+/* Icon wiggle on hover */
+.feature:hover svg,
+.point:hover svg,
+.step:hover .step-icon svg,
+.contact-item:hover .contact-icon svg {
+  animation: wiggle 0.7s ease;
+}
+
+/* Form error shake */
+.shake {
+  animation: shake 0.5s ease;
+}
+
+/* ---------- Reduce motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
